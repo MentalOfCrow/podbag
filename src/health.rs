@@ -325,7 +325,6 @@ fn write(dirs: &Dirs, id: &str, health: &Health) -> Result<()> {
 /// The container has ended: its health becomes unhealthy, as Docker sets it when it
 /// closes the health monitor of a stopped container. The streak and the log stay. A start
 /// resets it to starting again ([`reset`]).
-#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn stopped(dirs: &Dirs, id: &str) -> Result<()> {
     let mut health = read(dirs, id).unwrap_or_default();
     health.status = Status::Unhealthy;
